@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "nginx-fares-chart.fullname" . }}
+  labels: {{ include "nginx-fares-chart.selectorLabel" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount}}
+  selector:
+    matchLabels: {{ include "nginx-fares-chart.selectorLabel" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{ include "nginx-fares-chart.selectorLabel" . | nindent 8 }}
+    spec:
+      containers:
+        - name: {{ .Values.image.name}}
+          image: "{{ .Values.image.name }}:{{.Values.image.tag}}"
+          ports:
+            - containerPort: {{ .Values.containerPort.http}}

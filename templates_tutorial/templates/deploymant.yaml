@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "templates-tutorials.fullname" . }}
+  labels: {{ include "templates-tutorials.selectorLabels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.nginxReplicaCount}}
+  selector:
+    matchLabels: {{ include "templates-tutorials.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{ include "templates-tutorials.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+      - name: {{ .Values.nginxImage.name}}
+        image: "{{ .Values.nginxImage.name}}:{{ .Values.nginxImage.tag}}"
+        ports:
+        - containerPort: {{ .Values.nginxService.targetPort}}
+          

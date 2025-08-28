@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name}}-{{ .Chart.Name}}-deployment"
+  labels:
+    app: {{ .Chart.Name}}
+    release: {{ .Release.Name}}
+spec:
+  replicas: {{ .Values.nginxReplicaCount}}
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name}}
+      release: {{ .Release.Name}}
+  template:
+    metadata:
+      labels:
+        app: {{ .Chart.Name}}
+        release: {{ .Release.Name}}
+    spec:
+      containers:
+      - name: {{ .Values.nginxImage.name}}
+        image: "{{ .Values.nginxImage.name}}:{{ .Values.nginxImage.tag}}"
+        ports:
+        - containerPort: {{ .Values.nginxService.targetPort}}
+          

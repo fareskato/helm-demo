@@ -1,0 +1,14 @@
+{{- if .Values.nginxService.enabled}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "templates-tutorials.fullname" . }}
+  labels: {{ include "templates-tutorials.selectorLabels" . | nindent 4 }}
+spec:
+  type: {{ .Values.nginxService.type }}
+  selector: {{ include "templates-tutorials.selectorLabels" . | nindent 4 }}
+  ports:
+    - protocol: TCP
+      port: {{ .Values.nginxService.port}}
+      targetPort: {{ .Values.nginxService.targetPort}}
+{{ end }}      

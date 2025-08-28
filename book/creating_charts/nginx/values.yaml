@@ -1,0 +1,17 @@
+ # Deployment related configs
+replicaCount: 1
+image:
+  name: nginx
+  tag: "1.27.0"
+
+# http container port
+containerPort:
+  http: 80
+
+# Service related configs
+service:
+  type: ClusterIP
+  port: 80
+
+# customName 
+customName: "" 

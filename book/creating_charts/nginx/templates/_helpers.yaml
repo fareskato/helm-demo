@@ -1,0 +1,9 @@
+{{- define "nginx-fares-chart.fullname" -}}
+{{- $fullName := printf "%s-%s" .Release.Name .Chart.Name }}
+{{- .Values.customName | default  $fullName  | trunc 63 | trimSuffix "-" }}
+{{- end -}}
+
+{{- define "nginx-fares-chart.selectorLabel" -}}
+app: {{ .Chart.Name}}
+release: {{ .Release.Name}}
+{{- end -}}

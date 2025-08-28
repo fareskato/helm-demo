@@ -1,0 +1,9 @@
+wordpressUsername: fares
+wordpressPassword: password
+wordpressEmail: fareskato@gmail.com
+wordpressFirstName: WP
+wordpressLastName: Admin
+service:
+  type: NodePort
+volumePermissions:
+  enabled: true

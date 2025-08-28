@@ -1,0 +1,21 @@
+# NGINX Helm Chart Values
+
+customName: "Fares-custom-name"
+
+# Replica count for the Nginx deployment
+# @param replicaCount The number of replicas for the Nginx deployment
+nginxReplicaCount: 1
+
+# Set nginx image
+# @param image The Nginx image to use
+nginxImage:
+  name: nginx
+  tag: "1.29.0"
+
+# Service type and port
+# @param service The service type and port for the Nginx service
+nginxService:
+  enabled: true
+  type: ClusterIP
+  port: 80
+  targetPort: 80  
